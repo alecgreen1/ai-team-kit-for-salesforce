@@ -20,7 +20,7 @@ Most teams using AI to build in Salesforce have no written rules for it, no reco
 You need Node 22 or later, the Salesforce CLI, and a Salesforce DX project in git with at least one sandbox.
 
 ```
-git clone https://github.com/OWNER/ai-team-kit-for-salesforce.git
+git clone https://github.com/alecgreen1/ai-team-kit-for-salesforce.git
 node ai-team-kit-for-salesforce/install.mjs path/to/your-salesforce-project
 ```
 
@@ -108,7 +108,7 @@ The scripts are plain Node with no dependencies. The repository's CI runs the se
 
 The free kit covers core Salesforce. A paid pack for Marketing Cloud and Data Cloud is planned: a publish approval gate (marketing content has no sandbox, so a publish goes straight to live sends), consent checks before sends, a credit-use guard, and a marketing agent.
 
-**Pre-order: $199.** PRE-ORDER-LINK
+It is not built yet. If you want it, [open an issue](https://github.com/alecgreen1/ai-team-kit-for-salesforce/issues) and say what you would need it to do. Enough interest decides whether it gets built.
 
 ## Help with rollout
 
