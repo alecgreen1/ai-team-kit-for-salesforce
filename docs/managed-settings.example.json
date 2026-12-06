@@ -1,0 +1,21 @@
+{
+  "_comment": "Optional hard lock. An administrator installs this on each machine so no project or local file can switch the guard off. macOS: /Library/Application Support/ClaudeCode/managed-settings.json. Linux and WSL: /etc/claude-code/managed-settings.json. Windows: C:\\Program Files\\ClaudeCode\\managed-settings.json. Copy the kit's hooks folder to a path users cannot write to, and put that path in the args below. On native Windows remove the sandbox block (there is no sandbox there). Remove this _comment line before use. Confirm paths and key names against the current Claude Code managed settings documentation. This file was written from the documentation and has not been run on a managed machine.",
+  "allowManagedHooksOnly": true,
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyWrite": [".claude", "ai/approvals", "ai/audit", "ai/qa-verdicts"],
+      "allowWrite": ["~/.sf", "~/.sfdx", "~/.cache", "~/.local/share/sf"]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash|PowerShell|Edit|Write|NotebookEdit", "hooks": [ { "type": "command", "command": "node", "args": ["/opt/ai-team-kit/hooks/guard-salesforce.mjs"], "timeout": 15 } ] },
+      { "matcher": "^mcp__.*(salesforce|sfdx|sf[-_]|[-_]sf).*$", "hooks": [ { "type": "command", "command": "node", "args": ["/opt/ai-team-kit/hooks/guard-salesforce.mjs"], "timeout": 15 } ] }
+    ],
+    "PostToolUse": [ { "matcher": "*", "hooks": [ { "type": "command", "command": "node", "args": ["/opt/ai-team-kit/hooks/audit-log.mjs"], "timeout": 15 } ] } ],
+    "PostToolUseFailure": [ { "matcher": "*", "hooks": [ { "type": "command", "command": "node", "args": ["/opt/ai-team-kit/hooks/audit-log.mjs"], "timeout": 15 } ] } ]
+  }
+}

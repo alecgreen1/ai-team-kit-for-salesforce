@@ -1,0 +1,59 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.key)",
+      "Read(./**/*.pem)",
+      "Read(~/.sfdx/**)",
+      "Read(~/.sf/**)",
+      "Edit(/.claude/**)",
+      "Edit(/ai/approvals/**)",
+      "Edit(/ai/audit/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": false,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyWrite": [".claude", "ai/approvals", "ai/audit", "ai/qa-verdicts"],
+      "allowWrite": ["~/.sf", "~/.sfdx", "~/.cache", "~/.local/share/sf"]
+    },
+    "network": {
+      "allowedDomains": ["*.salesforce.com", "*.force.com", "*.salesforce-setup.com", "*.sfdc.sh", "registry.npmjs.org", "github.com", "*.github.com"]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-salesforce.mjs"], "timeout": 15 }
+        ]
+      },
+      {
+        "matcher": "^mcp__.*(salesforce|sfdx|sf[-_]|[-_]sf).*$",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-salesforce.mjs"], "timeout": 15 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/audit-log.mjs"], "timeout": 15 }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/audit-log.mjs"], "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}

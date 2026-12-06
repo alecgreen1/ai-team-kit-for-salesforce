@@ -1,0 +1,22 @@
+{
+  "productionOrgs": ["REPLACE-with-production-alias", "REPLACE-with-production-username@example.org"],
+  "sandboxOrgs": ["REPLACE-with-dev-sandbox-alias", "REPLACE-with-uat-sandbox-alias"],
+  "approvers": ["REPLACE-lead@example.org", "REPLACE-second-approver@example.org"],
+  "approvalMaxAgeHours": 24,
+  "productionTestLevels": ["RunSpecifiedTests", "RunRelevantTests"],
+  "productionRequireExplicitComponents": true,
+  "roles": {
+    "recon": "readonly",
+    "qa": "readonly",
+    "build-admin": "sandbox",
+    "build-dev": "sandbox",
+    "release": "release",
+    "scribe": "none"
+  },
+  "restrictedFields": ["REPLACE-for-example-ssn__c"],
+  "restrictedMetadata": [
+    "profile", "permissionset", "permissionsetgroup", "sharingrules", "role", "group", "queue",
+    "connectedapp", "externalclientapplication", "samlssoconfig", "authprovider",
+    "namedcredential", "remotesitesetting", "settings"
+  ]
+}

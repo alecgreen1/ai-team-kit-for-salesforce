@@ -1,0 +1,15 @@
+{
+  "name": "ai-team-kit-for-salesforce",
+  "version": "0.1.0",
+  "description": "A governed way to run AI coding agents (Claude Code) on a Salesforce team: enforced gates, human approval, audit log.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Alec Green <alec@purposeforce.org>",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node template/.claude/hooks/self-test.mjs && node tests/attack-suite.mjs",
+    "self-test": "node template/.claude/hooks/self-test.mjs --verbose",
+    "attack": "node tests/attack-suite.mjs --verbose"
+  }
+}
