@@ -87,7 +87,7 @@ State these limits to leadership. Do not oversell the kit.
 ### How it was tested
 
 - A 162-check self-test ships with the kit and runs in seconds. It includes Windows paths and PowerShell commands.
-- An independent reviewer attacked the guard in two rounds. Round one: 166 commands, 82 got through the first version. Round two, after a rebuild: 210 new commands, 55 got through. After a second hardening, the full set of 376 produces no unexpected result. 16 are documented limits: 11 are file tricks the sandbox blocks at the operating-system level, and 5 are the "hidden behavior inside code" limit above.
+- An independent reviewer attacked the guard in two rounds. Round one: 166 commands, 82 got through the first version. Round two, after a rebuild: 210 new commands, 55 got through. The first run on Windows then found 3 more. After those fixes, the full set of 379 produces no unexpected result on Windows, macOS or Linux. 16 are documented limits: 11 are file tricks the sandbox blocks at the operating-system level, and 5 are the "hidden behavior inside code" limit above.
 - Expect a third round to find more. That is why the limits are written down and why the other two layers exist.
 - The guard and the sandbox were also run inside real Claude Code sessions: an unapproved production deploy, a forged approval, a deploy attempt by the recon agent and a hidden-path write to the approvals folder were each blocked.
 

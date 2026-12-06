@@ -59,7 +59,8 @@ Three layers, because no single one is enough.
 - A self-test of 162 checks ships with the kit: `node .claude/hooks/self-test.mjs`.
 - An independent reviewer attacked the first version of the guard with 166 commands. **82 got through.** The guard was rebuilt to fail closed, and the sandbox was added for what a command reader cannot see.
 - The reviewer then attacked the rebuilt guard with 210 new commands, including Windows and PowerShell forms. **55 got through.** It was hardened again.
-- Today the attack suite has 376 commands. None produces an unexpected result. 16 are documented limits: 11 are file tricks the sandbox blocks, and 5 are behavior hidden inside code that no command reader can see.
+- The first test run on a real Windows machine then found 3 more, all Windows file-name tricks. Those are fixed too.
+- Today the attack suite has 379 commands and runs on Windows, macOS and Linux on every change. None produces an unexpected result. 16 are documented limits: 11 are file tricks the sandbox blocks, and 5 are behavior hidden inside code that no command reader can see.
 - The attack suite is in `tests/attack-suite.mjs`. Run it yourself: `npm test`. If you find command 377, see `SECURITY.md`.
 - The guard and the sandbox were run inside real Claude Code sessions on macOS: an unapproved production deploy, a forged approval, a deploy attempt by the recon agent and a hidden-path write to the approvals folder were each blocked.
 
