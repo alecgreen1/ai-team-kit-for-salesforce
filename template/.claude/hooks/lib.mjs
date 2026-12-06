@@ -414,13 +414,19 @@ export function protectedArea(dir, filePath) {
   const real = (target) => {
     let head = target; const tail = [];
     for (let n = 0; n < 64; n++) {
-      try { return join(realpathSync(head), ...tail); } catch { const up = dirname(head); if (up === head) return target; tail.unshift(head.slice(up.length).replace(/^[\\/]/, "")); head = up; }
+      // On Windows the native call also expands 8.3 short names (APPROV~1 is approvals).
+      try { return join((process.platform === "win32" ? realpathSync.native : realpathSync)(head), ...tail); } catch { const up = dirname(head); if (up === head) return target; tail.unshift(head.slice(up.length).replace(/^[\\/]/, "")); head = up; }
     }
     return target;
   };
   const p = real(resolve(dir, given));
-  const rel = relative(real(resolve(dir)), p).split(sep).join("/").toLowerCase().replace(/[. ]+$/, "");
-  if (rel.startsWith("..")) return null;
+  const raw = relative(real(resolve(dir)), p).split(sep).join("/").toLowerCase();
+  if (raw.startsWith("..")) return null;
+  // Windows ignores dots and spaces at the end of a folder or file name (".claude." is ".claude"), and reads
+  // "name::$DATA" and "name:stream" as the same file. Compare the name Windows would open.
+  const rel = raw.split("/").map((s) => (s === "." || s === ".." ? s : s.replace(/:.*$/, "").replace(/[. ]+$/, ""))).join("/");
+  // A short name that could not be expanded (the folder is not there yet) cannot be read. Block it inside the project.
+  if (process.platform === "win32" && /~\d/.test(rel)) return "controls";
   if (rel === ".git/config" || rel === ".git/hooks" || rel.startsWith(".git/hooks/")) return "controls";
   if (rel === "ai" || rel === ".claude" || rel.startsWith(".claude/") || rel === "ai/approvals" || rel.startsWith("ai/approvals/") || rel === "ai/audit" || rel.startsWith("ai/audit/")) return "controls";
   if (rel === "ai/qa-verdicts" || rel.startsWith("ai/qa-verdicts/")) return "verdicts";

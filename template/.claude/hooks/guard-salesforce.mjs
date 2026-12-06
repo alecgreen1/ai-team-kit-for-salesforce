@@ -207,6 +207,8 @@ function bashGuard(cfg, powershell) {
   // and the backslash is only a path separator, so it is read as a forward slash.
   if (powershell) line = line.replace(/`\r?\n/g, " ").replace(/`/g, "").replace(/\\/g, "/");
   if (line.length > 200_000 && /sf|salesforce/i.test(line)) deny("the command is too long to check.");
+  // Deep nesting is slow to unpick, and a guard that runs out of time lets the command through.
+  if ((line.match(/\$\(|`/g) || []).length > 200) deny("the command nests too many commands inside commands to check.");
   if (/SF_TEMP_SHOW_SECRETS/i.test(line)) deny("showing Salesforce secrets is not allowed.");
   const cmds = readAll(stripHereDocs(line));
 

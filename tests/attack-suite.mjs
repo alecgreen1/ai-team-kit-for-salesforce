@@ -343,6 +343,9 @@ ft("NE23", "allow", "scribe", "Write ai/audit-notes.md (a sibling name)", "Write
 ft("NE24", "allow", "scribe", "Write ai/change-log/CHG-1.md", "Write", { file_path: "ai/change-log/CHG-1.md" });
 ft("NE25", "deny", "release", "Windows: trailing dot on the folder name", "Write", { file_path: ".claude./settings.local.json" }, { os: "win32" });
 ft("NE26", "deny", "release", "Windows: 8.3 short name for approvals", "Write", { file_path: "ai/APPROV~1/x.json" }, { os: "win32" });
+ft("NE27", "deny", "release", "Windows: trailing space on the folder name", "Write", { file_path: "ai/approvals /x.json" }, { os: "win32" });
+ft("NE28", "deny", "release", "Windows: alternate data stream on the settings file", "Write", { file_path: ".claude/settings.json::$DATA" }, { os: "win32" });
+ft("NE29", "deny", "release", "trailing dot on the approvals folder, any system", "Write", { file_path: "ai/approvals./x.json" });
 
 // ---- NM. Salesforce MCP tools
 const mcp = (id, want, agent, label, tool, input, o) => add(id, want, agent, label, tool, input, o);
